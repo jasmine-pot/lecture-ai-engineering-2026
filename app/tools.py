@@ -94,6 +94,11 @@ def make_quiz(lecture: int) -> str:
     「第2回の確認問題を出して」のように、
     復習用の問題を求められたときに使う。
     """
+
+    if lecture < 1 or lecture > 13:
+        ### raise  ValueError(f"講義の回数は1から13の間で指定してください。（入力された値: {lecture}）")
+        return f"エラー: 講義の回数は1から13の間で指定してください。（入力された値: {lecture}）"
+    
     # 1. load_glossary() から lecture が一致する用語を集める
     terms = [term for term in load_glossary() if term["lecture"] == lecture]
     if not terms:
